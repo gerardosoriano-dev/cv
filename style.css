@@ -1,59 +1,147 @@
 * { box-sizing: border-box }
-body { margin:0; background:#eef0f3; color:#21242c; font:15px/1.45 Arial,sans-serif; --accent:#ab1234 }
-nav, nav div, article div { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap }
-nav, main, #draft { max-width:850px; margin:auto }
-nav { padding:24px 8px 10px }
-button { font:600 14px Arial; border:1px solid #ccd0d6; padding:10px 13px; border-radius:7px; background:white; color:#282933; cursor:pointer }
-button[aria-pressed=true], #print { background:#222632; color:white; border-color:#222632 }
-button:hover { border-color:#a91534 }
-#draft { font-size:13px; padding:5px 10px 14px; color:#545762 }
-main { background:white; padding:46px; margin-bottom:40px; box-shadow:0 4px 24px #17203b12; border-top:6px solid var(--accent) }
-h1,h2,h3,p,dl,dd,ul { margin:0 }
-h1 { font-size:2.52em; letter-spacing:-.045em; line-height:1.12; margin-bottom:8px }
-header strong { color:var(--accent); font-size:1.35em }
-header p { margin-top:3px }
-h2 { font-size:.86em; text-transform:uppercase; letter-spacing:.12em; color:var(--accent); margin:26px 0 12px; border-bottom:1px solid #d7dade; padding-bottom:6px }
-article + article { margin-top:17px }
-small { color:#545762; font-size:.87em }
-article p { font-weight:600; color:#424754 }
-ul { padding-left:1.25em; margin-top:5px }
-li::marker { color:var(--accent) }
-dl { display:grid; grid-template-columns:1fr 1fr; gap:9px 22px }
-dt { font-weight:bold }
-[data-theme=classic] { --accent:#801e20 }
-[data-theme=classic] main { display:grid; grid-template-columns:2.1fr 1fr; padding:0; border:0 }
-[data-theme=classic] header { grid-column:1/-1; padding:36px; background:#801e20; color:white; border-bottom:7px solid #fac855 }
-[data-theme=classic] header strong { color:#ffda80 }
-[data-theme=classic] main>section { padding:4px 28px 36px 36px }
-[data-theme=classic] aside { padding:4px 22px 30px; background:#fcf3db }
-[data-theme=classic] dl, [data-theme=ats] dl { display:block }
-[data-theme=classic] dl div { margin-bottom:14px }
-[data-theme=ats] { --accent:#111; color:#111 }
-[data-theme=ats] main { border:0 }
-[data-theme=ats] header { text-align:center }
-[data-theme=ats] h1, [data-theme=ats] h2 { font-family:Georgia,serif; letter-spacing:normal }
-[data-theme=ats] h2 { font-size:1.25em; text-transform:none; border-color:black }
-[data-theme=ats] dt, [data-theme=ats] dd { display:inline }
-[data-theme=ats] dt::after { content:": " }
-@media screen and (max-width:680px) {
-  main { padding:24px 18px }
-  h1 { font-size:2em }
-  [data-theme=classic] main, dl { display:block }
-  [data-theme=classic] header, [data-theme=classic] main>section { padding:22px 18px }
-  dl div { margin-bottom:8px }
-  button { font-size:13px; padding:9px }
-  article div { display:block }
+body {
+  --accent: #ac1539;
+  --line: #dcdfe4;
+  margin: 0;
+  color: #20232c;
+  background: #edeff2;
+  font: 15px/1.48 "Helvetica Neue", Arial, sans-serif;
 }
-@page { margin:13mm }
+h1, h2, h3, p, dl, dd, ul { margin: 0 }
+
+/* Preview controls */
+nav, nav div, article div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+nav, main, #draft { max-width: 850px; margin: auto }
+nav { padding: 18px 0 12px; gap: 10px }
+nav div:first-child {
+  background: #fff;
+  padding: 4px;
+  border-radius: 11px;
+  box-shadow: 0 1px 4px #18284414;
+}
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #434958;
+  background: transparent;
+  font: 600 14px Arial, sans-serif;
+  cursor: pointer;
+}
+button:hover { background: #e9ebef }
+button[aria-pressed=true] { background: var(--accent); color: white }
+#print { background: #232732; color: white }
+#print:hover { background: #414959 }
+button:focus-visible { outline: 3px solid #2873c4; outline-offset: 2px }
+#draft { font-size: 13px; padding: 0 2px 16px; color: #505764 }
+
+/* Shared reading order */
+main { background: white; padding: 48px 54px; margin-bottom: 48px; box-shadow: 0 5px 28px #17203b10 }
+header { position: relative }
+h1 { font-size: 2.55em; letter-spacing: -.045em; line-height: 1.12; margin-bottom: 9px; text-wrap: balance }
+header strong { color: var(--accent); font-size: 1.35em }
+header p { margin-top: 2px }
+h2 {
+  color: var(--accent);
+  font-size: .88em;
+  letter-spacing: .105em;
+  text-transform: uppercase;
+  margin: 28px 0 14px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+}
+h3 { font-size: 1.22em; letter-spacing: -.02em }
+article + article { margin-top: 19px }
+small { color: #505664; font-size: .88em; font-variant-numeric: tabular-nums }
+article p { font-weight: 500; color: #434958 }
+ul { padding-left: 1.2em; margin-top: 6px }
+li + li { margin-top: 3px }
+li::marker { color: var(--accent) }
+dt { font-weight: 700 }
+
+/* Ruby Minimal */
+[data-theme=ruby] h2 { display: flex; align-items: center; gap: 14px; border: 0; padding: 0 }
+[data-theme=ruby] h2::after { content: ""; flex: 1; height: 1px; background: var(--line) }
+[data-theme=ruby] article { position: relative; padding-left: 22px }
+[data-theme=ruby] article::before {
+  content: "";
+  position: absolute;
+  top: .58em;
+  left: 1px;
+  width: 8px;
+  height: 8px;
+  background: #b8bec9;
+  transform: rotate(45deg);
+}
+[data-theme=ruby] article:first-of-type::before { background: var(--accent) }
+[data-theme=ruby] article:first-of-type small { color: var(--accent); font-weight: bold }
+[data-theme=ruby] dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px }
+[data-theme=ruby] dl div { border-left: 2px solid var(--line); padding-left: 12px }
+
+/* Soriano Classic */
+[data-theme=classic] { --accent: #791e24; --line: #d8cbb3 }
+[data-theme=classic] main { display: grid; grid-template-columns: 2.12fr 1fr; padding: 0 }
+[data-theme=classic] header {
+  grid-column: 1/-1;
+  padding: 34px 25% 34px 38px;
+  background: linear-gradient(120deg, #791e24 80%, #9b3030 80% 89%, #fac855 89%);
+  color: white;
+  border-bottom: 5px solid #fac855;
+}
+[data-theme=classic] header strong { color: #ffda80 }
+[data-theme=classic] main>section { padding: 0 30px 36px 38px }
+[data-theme=classic] aside { padding: 0 24px 32px; background: #fbf4e3 }
+[data-theme=classic] h2 { font: bold 1.33em Georgia, serif; letter-spacing: -.02em; text-transform: none }
+[data-theme=classic] dt { color: var(--accent) }
+[data-theme=classic] dl div + div { margin-top: 16px }
+[data-theme=classic] aside p { margin-top: 6px }
+
+/* ATS */
+[data-theme=ats] { --accent: #151515; color: #151515; font-family: Arial, sans-serif }
+[data-theme=ats] header { text-align: center }
+[data-theme=ats] h1, [data-theme=ats] h2 { font-family: Georgia, serif; letter-spacing: normal }
+[data-theme=ats] h2 { font-size: 1.25em; text-transform: none; border-color: currentColor; margin: 22px 0 10px }
+[data-theme=ats] article + article { margin-top: 14px }
+[data-theme=ats] article p { font-style: italic }
+[data-theme=ats] article p, [data-theme=ats] small { color: inherit }
+[data-theme=ats] dt, [data-theme=ats] dd { display: inline }
+[data-theme=ats] dt::after { content: ": " }
+[data-theme=ats] dl div + div { margin-top: 4px }
+
+@media screen and (max-width: 880px) {
+  nav, #draft { padding-inline: 14px }
+}
+@media screen and (max-width: 700px) {
+  nav div { width: 100% }
+  button { font-size: 13px; padding: 12px 6px }
+  nav div:first-child button { flex: auto }
+  #print { padding-inline: 16px }
+  main { padding: 26px 20px }
+  h1 { font-size: 2em }
+  header strong { font-size: 1.12em }
+  [data-theme=ruby] dl { grid-template-columns: 1fr }
+  [data-theme=classic] main, article div { display: block }
+  [data-theme=classic] header { padding: 24px 20px; background: var(--accent) }
+  [data-theme=classic] main>section { padding: 0 20px 24px }
+  [data-theme=classic] aside { padding: 1px 20px 24px }
+}
+@page { margin: 13mm }
 @media print {
-  nav,#draft { display:none }
-  body { background:white; font-size:10pt }
-  main { margin:0; padding:5mm 0 0; box-shadow:none; max-width:none }
-  article,aside section { break-inside:avoid }
-  h2 { margin:14px 0 7px; break-after:avoid }
-  article + article { margin-top:10px }
-  [data-theme=classic] header { background:white; color:#222; padding:0 0 12px }
-  [data-theme=classic] header strong { color:var(--accent) }
-  [data-theme=classic] main>section { padding:0 14px 0 0 }
-  [data-theme=classic] aside { padding:0 10px }
+  nav, #draft { display: none }
+  body { background: white; font-size: 10pt; line-height: 1.35 }
+  main { margin: 0; padding: 0; box-shadow: none; max-width: none }
+  article, aside section { break-inside: avoid }
+  h2, [data-theme=ats] h2 { margin: 14px 0 7px; break-after: avoid }
+  article + article, [data-theme=ats] article + article { margin-top: 10px }
+  [data-theme=ruby] article::before { print-color-adjust: exact; -webkit-print-color-adjust: exact }
+  [data-theme=classic] header { background: white; color: #222; padding: 0 0 12px }
+  [data-theme=classic] header strong { color: var(--accent) }
+  [data-theme=classic] main>section { padding: 0 16px 0 0 }
+  [data-theme=classic] aside { padding: 0 10px; border-left: 1px solid var(--line) }
 }
