@@ -1,0 +1,59 @@
+* { box-sizing: border-box }
+body { margin:0; background:#eef0f3; color:#21242c; font:15px/1.45 Arial,sans-serif; --accent:#ab1234 }
+nav, nav div, article div { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap }
+nav, main, #draft { max-width:850px; margin:auto }
+nav { padding:24px 8px 10px }
+button { font:600 14px Arial; border:1px solid #ccd0d6; padding:10px 13px; border-radius:7px; background:white; color:#282933; cursor:pointer }
+button[aria-pressed=true], #print { background:#222632; color:white; border-color:#222632 }
+button:hover { border-color:#a91534 }
+#draft { font-size:13px; padding:5px 10px 14px; color:#545762 }
+main { background:white; padding:46px; margin-bottom:40px; box-shadow:0 4px 24px #17203b12; border-top:6px solid var(--accent) }
+h1,h2,h3,p,dl,dd,ul { margin:0 }
+h1 { font-size:2.52em; letter-spacing:-.045em; line-height:1.12; margin-bottom:8px }
+header strong { color:var(--accent); font-size:1.35em }
+header p { margin-top:3px }
+h2 { font-size:.86em; text-transform:uppercase; letter-spacing:.12em; color:var(--accent); margin:26px 0 12px; border-bottom:1px solid #d7dade; padding-bottom:6px }
+article + article { margin-top:17px }
+small { color:#545762; font-size:.87em }
+article p { font-weight:600; color:#424754 }
+ul { padding-left:1.25em; margin-top:5px }
+li::marker { color:var(--accent) }
+dl { display:grid; grid-template-columns:1fr 1fr; gap:9px 22px }
+dt { font-weight:bold }
+[data-theme=classic] { --accent:#801e20 }
+[data-theme=classic] main { display:grid; grid-template-columns:2.1fr 1fr; padding:0; border:0 }
+[data-theme=classic] header { grid-column:1/-1; padding:36px; background:#801e20; color:white; border-bottom:7px solid #fac855 }
+[data-theme=classic] header strong { color:#ffda80 }
+[data-theme=classic] main>section { padding:4px 28px 36px 36px }
+[data-theme=classic] aside { padding:4px 22px 30px; background:#fcf3db }
+[data-theme=classic] dl, [data-theme=ats] dl { display:block }
+[data-theme=classic] dl div { margin-bottom:14px }
+[data-theme=ats] { --accent:#111; color:#111 }
+[data-theme=ats] main { border:0 }
+[data-theme=ats] header { text-align:center }
+[data-theme=ats] h1, [data-theme=ats] h2 { font-family:Georgia,serif; letter-spacing:normal }
+[data-theme=ats] h2 { font-size:1.25em; text-transform:none; border-color:black }
+[data-theme=ats] dt, [data-theme=ats] dd { display:inline }
+[data-theme=ats] dt::after { content:": " }
+@media screen and (max-width:680px) {
+  main { padding:24px 18px }
+  h1 { font-size:2em }
+  [data-theme=classic] main, dl { display:block }
+  [data-theme=classic] header, [data-theme=classic] main>section { padding:22px 18px }
+  dl div { margin-bottom:8px }
+  button { font-size:13px; padding:9px }
+  article div { display:block }
+}
+@page { margin:13mm }
+@media print {
+  nav,#draft { display:none }
+  body { background:white; font-size:10pt }
+  main { margin:0; padding:5mm 0 0; box-shadow:none; max-width:none }
+  article,aside section { break-inside:avoid }
+  h2 { margin:14px 0 7px; break-after:avoid }
+  article + article { margin-top:10px }
+  [data-theme=classic] header { background:white; color:#222; padding:0 0 12px }
+  [data-theme=classic] header strong { color:var(--accent) }
+  [data-theme=classic] main>section { padding:0 14px 0 0 }
+  [data-theme=classic] aside { padding:0 10px }
+}
