@@ -67,7 +67,7 @@ const profile = {
       ],
       [
         'Employee filtering and synchronization',
-        'Stored source records in PostgreSQL to support department and email filters with individual overrides. Processed records in batches and blocked updates to accounts outside the customer’s organization.',
+        'Stored source records in PostgreSQL to support department and email filters with individual overrides. Processed records in batches. Added team membership checks to the Merge HRIS sync, blocking updates to accounts outside the syncing team and logging conflicts in Datadog for follow-up.',
       ],
       [
         'Performance and testing',
@@ -157,7 +157,7 @@ const profile = {
       ],
       [
         'Filtros y sincronización de empleados',
-        'Guardamos los registros de origen en PostgreSQL para admitir filtros por departamento o correo y excepciones individuales. Procesé registros por lotes y bloqueé cambios en cuentas ajenas a la organización.',
+        'Guardamos los registros de origen en PostgreSQL para admitir filtros por departamento o correo y excepciones individuales. Procesé registros por lotes. Incorporé una validación de pertenencia al equipo en la sincronización con Merge HRIS. Bloqueé las actualizaciones a cuentas ajenas al equipo y registré los conflictos en Datadog para darles seguimiento.',
       ],
       [
         'Rendimiento y pruebas',
