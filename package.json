@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "npm run build && html-validate dist/index.html && node scripts/test.mjs",
+    "test": "npm run build && html-validate dist/index.html && node scripts/test.mjs && node scripts/test-csp.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint:js": "eslint . --max-warnings 0",

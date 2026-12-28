@@ -38,6 +38,8 @@ VS Code monta el clon local en `/workspaces/cv`. Los cambios se conservan en tu 
 
 Si agregas un recurso al sitio, registra su ruta y tipo MIME en el mapa `files` de `server.mjs`. El servidor vigila los archivos de ese mapa y avisa al navegador mediante Server-Sent Events en `/__reload`. El script de recarga se inserta solo en el HTML servido durante el desarrollo. Node reinicia el servidor cuando editas ese módulo. Si modificas `devcontainer.json`, ejecuta **Dev Containers: Rebuild Container** desde la paleta.
 
+La política CSP de `index.html` permite cargar JavaScript y CSS del mismo origen y bloquea las conexiones de scripts. La vista previa autoriza el script de recarga por su hash y permite las conexiones del mismo origen para EventSource.
+
 ## Revisión y exportación a PDF
 
 1. Comprueba ambos idiomas en escritorio y móvil. Revisa que los textos largos y los enlaces se vean completos.
