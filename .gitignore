@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Documentos personales y postulaciones locales
+/CONVERSACION_INTEGRA.md
+/PROFESSIONAL_PROFILE.md
+/applications/
+
+# Archivos generados al exportar el CV
+/exports/
