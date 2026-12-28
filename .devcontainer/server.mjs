@@ -7,7 +7,7 @@ const files = new Map([
   ['/index.html', 'text/html'],
   ['/style.css', 'text/css'],
   ['/app.js', 'text/javascript'],
-  ['/content.js', 'text/javascript']
+  ['/content.js', 'text/javascript'],
 ])
 
 // El sondeo también detecta guardados por reemplazo en el volumen de Docker.
@@ -50,7 +50,7 @@ createServer(async (request, response) => {
   if (path === '/__reload') {
     response.writeHead(200, {
       'Content-Type': 'text/event-stream',
-      'Cache-Control': 'no-store'
+      'Cache-Control': 'no-store',
     })
     response.write('retry: 1000\n\n')
     clients.add(response)
@@ -66,11 +66,11 @@ createServer(async (request, response) => {
     const body = await readFile(new URL('..' + file, import.meta.url))
     response.writeHead(200, {
       'Content-Type': type + '; charset=utf-8',
-      'Cache-Control': 'no-store'
+      'Cache-Control': 'no-store',
     })
-    response.end(file === '/index.html'
-      ? body.toString().replace('</body>', liveReload + '</body>')
-      : body)
+    response.end(
+      file === '/index.html' ? body.toString().replace('</body>', liveReload + '</body>') : body
+    )
   } catch (error) {
     console.error(error)
     response.writeHead(500).end()
