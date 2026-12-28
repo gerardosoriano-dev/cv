@@ -16,7 +16,7 @@ code cv
 1. Abre la paleta de comandos con `⌘ + Shift + P` en macOS.
 2. Ejecuta **Dev Containers: Reopen in Container**. La primera vez, Docker descargará la imagen.
 3. Cuando termine el arranque, abre [la vista previa local](http://127.0.0.1:5500).
-4. Guarda tus cambios y recarga el navegador. La página vuelve a español, Ruby Minimal y versión compacta al recargar.
+4. Guarda los cambios en HTML, CSS o JavaScript. La vista previa se recarga automáticamente y conserva el idioma, el diseño, la extensión y la posición vertical. Una recarga manual vuelve a los valores iniciales.
 
 VS Code monta el clon local en `/workspaces/cv`. Los cambios se conservan en tu Mac al cerrar el contenedor. El servidor se inicia automáticamente y publica el puerto 5500 solo en la interfaz local de tu Mac.
 
@@ -31,7 +31,7 @@ VS Code monta el clon local en `/workspaces/cv`. Los cambios se conservan en tu 
 | `.devcontainer/devcontainer.json` | Imagen, usuario, puerto y comando de arranque. |
 | `.devcontainer/server.mjs` | Servidor HTTP de desarrollo y lista de archivos permitidos. |
 
-Si agregas un recurso al sitio, registra su ruta y tipo MIME en el mapa `files` de `server.mjs`. Node reinicia el servidor cuando editas ese módulo. Si modificas `devcontainer.json`, ejecuta **Dev Containers: Rebuild Container** desde la paleta.
+Si agregas un recurso al sitio, registra su ruta y tipo MIME en el mapa `files` de `server.mjs`. El servidor vigila los archivos de ese mapa y avisa al navegador mediante Server-Sent Events en `/__reload`. El script de recarga se inserta solo en el HTML servido durante el desarrollo. Node reinicia el servidor cuando editas ese módulo. Si modificas `devcontainer.json`, ejecuta **Dev Containers: Rebuild Container** desde la paleta.
 
 ## Revisión y exportación a PDF
 
