@@ -1,7 +1,13 @@
 const language = document.querySelector('#language')
 const designs = document.querySelectorAll('[data-design]')
+const description = document.querySelector('meta[name="description"]')
+const descriptions = {
+  es: description.content,
+  en: 'CV of Juan Gerardo Soriano Soto, a senior backend software engineer based in Monterrey, Mexico, specializing in Ruby on Rails, PostgreSQL, and API integrations.',
+}
 function render(lang) {
   document.documentElement.lang = lang
+  description.content = descriptions[lang]
   const copy = profile[lang]
   const [experience, skills, education] = copy.headings
   language.textContent = lang === 'es' ? 'EN' : 'ES'
