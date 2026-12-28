@@ -17,7 +17,7 @@ nav, nav div, article div {
   flex-wrap: wrap;
   gap: 4px;
 }
-nav, main, #draft { max-width: 850px; margin: auto }
+nav, main { max-width: 850px; margin: auto }
 nav { padding: 18px 0 12px; gap: 10px }
 nav div:first-child {
   background: #fff;
@@ -39,7 +39,6 @@ button[aria-pressed=true] { background: var(--accent); color: white }
 #print { background: #232732; color: white }
 #print:hover { background: #414959 }
 button:focus-visible { outline: 3px solid #2873c4; outline-offset: 2px }
-#draft { font-size: 13px; padding: 0 2px 16px; color: #505764 }
 
 /* Shared reading order */
 main { background: white; padding: 48px 54px; margin-bottom: 48px; box-shadow: 0 5px 28px #17203b10 }
@@ -115,7 +114,7 @@ dt { font-weight: 700 }
 [data-theme=ats] dl div + div { margin-top: 4px }
 
 @media screen and (max-width: 880px) {
-  nav, #draft { padding-inline: 14px }
+  nav { padding-inline: 14px }
 }
 @media screen and (max-width: 700px) {
   nav div { width: 100% }
@@ -133,7 +132,7 @@ dt { font-weight: 700 }
 }
 @page { margin: 13mm }
 @media print {
-  nav, #draft { display: none }
+  nav { display: none }
   body { background: white; font-size: 10pt; line-height: 1.35 }
   main { margin: 0; padding: 0; box-shadow: none; max-width: none }
   article, aside section { break-inside: avoid }
@@ -144,4 +143,48 @@ dt { font-weight: 700 }
   [data-theme=classic] header strong { color: var(--accent) }
   [data-theme=classic] main>section { padding: 0 16px 0 0 }
   [data-theme=classic] aside { padding: 0 10px; border-left: 1px solid var(--line) }
+}
+
+address {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 10px;
+  font: normal .86em/1.5 Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+address a { color: inherit; text-underline-offset: 3px }
+.summary { grid-column: 1/-1; margin-top: 16px }
+[data-theme=classic] .summary { margin-inline: 5% }
+[data-theme=ats] address { justify-content: center }
+@media print {
+  body { font-size: 9.5pt; line-height: 1.23 }
+  h1 { font-size: 2.2em }
+  address { margin-top: 4px }
+  .summary { margin-top: 8px }
+  h2, [data-theme=ats] h2 { margin: 9px 0 5px; padding: 0 }
+  article + article, [data-theme=ats] article + article { margin-top: 6px }
+  ul { margin-top: 2px }
+  li + li { margin-top: 2px }
+  [data-theme=ruby] dl { gap: 4px 10px }
+  [data-theme=classic] main { display: block }
+  [data-theme=classic] .summary { margin-inline: 0 }
+  [data-theme=classic] aside { padding: 0; border: 0; background: white }
+  main dl div + div, [data-theme=classic] dl div + div { margin: 0 }
+  dt, dd { display: inline }
+  dt::after { content: ": " }
+}
+
+.details ~ article > h3 { font-size: 1.03em }
+.details ~ article > h3 + p { font-weight: 400 }
+@media print {
+  .details + article + article + article { break-before: page }
+  [data-length=extended] main { font-size: 10.5pt; line-height: 1.36 }
+  [data-length=extended] article + article { margin-top: 10px }
+  [data-length=compact] article div { justify-content: flex-start }
+  [data-length=compact] article small { margin-left: auto }
+  [data-length=compact] article h3 { font-size: 1.1em }
+  [data-length=compact] header { padding-bottom: 0; border: none }
+  [data-length=compact] h2 { font-size: 1em }
+  [data-length=compact] address { font-size: 8.5pt; gap: 8px }
 }
