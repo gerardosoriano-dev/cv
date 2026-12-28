@@ -413,9 +413,19 @@ dt {
     break-after: avoid;
   }
 
+  article div {
+    justify-content: flex-start;
+    align-items: baseline;
+    column-gap: 8px;
+  }
+
   article + article,
   [data-theme='ats'] article + article {
     margin-top: 10px;
+  }
+
+  [data-theme='ruby'] h2 {
+    letter-spacing: normal;
   }
 
   [data-theme='ruby'] article::before {
@@ -562,14 +572,6 @@ address a {
 
   .details + article + article + article {
     break-before: page;
-  }
-
-  [data-length='compact'] article div {
-    justify-content: flex-start;
-  }
-
-  [data-length='compact'] article small {
-    margin-left: auto;
   }
 
   [data-length='compact'] article h3 {

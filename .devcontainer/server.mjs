@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { watchFile } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
@@ -22,7 +23,7 @@ for (const file of files.keys()) {
   })
 }
 
-const liveReload = `<script type="module">
+const liveReload = `
   const key = 'cv:preview'
   const saved = sessionStorage.getItem(key)
   if (saved) {
@@ -43,7 +44,8 @@ const liveReload = `<script type="module">
     }))
     location.reload()
   }
-</script>`
+`
+const reloadHash = createHash('sha256').update(liveReload).digest('base64')
 
 createServer(async (request, response) => {
   const path = request.url.split('?')[0]
@@ -69,10 +71,17 @@ createServer(async (request, response) => {
       'Cache-Control': 'no-store',
     })
     response.end(
-      file === '/index.html' ? body.toString().replace('</body>', liveReload + '</body>') : body
+      file === '/index.html'
+        ? body
+            .toString()
+            // Solo la vista previa permite este script exacto y EventSource del mismo origen.
+            .replace("script-src 'self';", `script-src 'self' 'sha256-${reloadHash}';`)
+            .replace("connect-src 'none';", "connect-src 'self';")
+            .replace('</body>', `<script type="module">${liveReload}</script></body>`)
+        : body
     )
   } catch (error) {
     console.error(error)
     response.writeHead(500).end()
   }
-}).listen(5500, '0.0.0.0')
+}).listen(Number(process.env.CV_PREVIEW_PORT ?? 5500), '0.0.0.0')
