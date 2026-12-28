@@ -78,4 +78,10 @@ Crea cada rama `feature/<nombre>` desde `develop` actualizado. Abre un pull requ
 
 Para reproducir CI usa Node 24, `npm ci`, `npm run check`, `npx playwright install --only-shell chromium` y `npm test`. En Linux puede ser necesario instalar las bibliotecas del sistema con `npx playwright install-deps chromium` como administrador.
 
-Las pruebas reconstruyen el paquete, validan el HTML y comprueban la estructura bilingüe y las vistas en Chromium. El flujo de CI no publica el sitio.
+Las pruebas reconstruyen el paquete, validan el HTML y comprueban la estructura bilingüe y las vistas en Chromium.
+
+## Publicación y recuperación
+
+El job `deploy` de CI publica en [GitHub Pages](https://gerardosoriano-dev.github.io/cv/) tras fusionar un PR de `develop` en `main`. El job de validación comprueba el PR asociado al commit, ejecuta las pruebas y empaqueta únicamente `dist/`. El entorno `github-pages` admite solo la rama `main`. Comprueba la ejecución de Actions y la URL al terminar.
+
+Para recuperar una versión, identifica el último commit estable de `main` en el historial de despliegues. Desde `develop` actualizado, crea una rama `feature/rollback-<version>`, restaura los archivos afectados con `git restore --source=<commit-estable> -- index.html style.css app.js content.js` y revisa el diff. Si el fallo afecta al proceso de publicación, corrige también el workflow o los scripts afectados. Ejecuta `npm run check` y `npm test`, confirma los cambios y sigue el flujo de PR hacia `develop` y después hacia `main`. Verifica el sitio tras el nuevo despliegue.
