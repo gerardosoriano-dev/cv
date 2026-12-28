@@ -9,7 +9,7 @@
     "lint:js": "eslint . --max-warnings 0",
     "lint:css": "stylelint style.css --max-warnings 0",
     "lint": "npm run lint:js && npm run lint:css",
-    "check": "npm run lint && npm run format:check"
+    "check": "node scripts/privacy.mjs && npm run lint && npm run format:check"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

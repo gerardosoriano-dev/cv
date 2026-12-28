@@ -14,3 +14,11 @@ node_modules/
 
 # Paquete de publicación generado
 /dist/
+
+# Credenciales y exportaciones privadas
+.env
+.env.*
+*.pem
+*.key
+*.pdf
+*.zip
