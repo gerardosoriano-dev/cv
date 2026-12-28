@@ -11,3 +11,6 @@
 
 # Dependencias de desarrollo
 node_modules/
+
+# Paquete de publicación generado
+/dist/
