@@ -8,10 +8,12 @@ function render(lang) {
   document.querySelector('#print').textContent = copy.print
   const extended = document.body.dataset.length === 'extended'
   const jobs = extended ? [...copy.jobs, copy.internship] : copy.jobs
-  const details = extended ? `
+  const details = extended
+    ? `
     <h2 class="details">${copy.detailHeading}</h2>
     ${copy.details.map(([title, text]) => `<article><h3>${title}</h3><p>${text}</p></article>`).join('')}
-    <h2>${copy.earlier}</h2>` : ''
+    <h2>${copy.earlier}</h2>`
+    : ''
   document.querySelector('main').innerHTML = `
     <header><h1>${profile.name}</h1><strong>${copy.headline}</strong><address>${profile.location}
         <a href="mailto:${profile.email}">${profile.email}</a>
@@ -20,21 +22,25 @@ function render(lang) {
       </address></header>
     <p class="summary">${copy.summary}</p>
     <section><h2>${experience}</h2>
-      ${jobs.map(([company, dates, role, bullets], index) => `
-        ${index === 2 ? details : ""}
+      ${jobs
+        .map(
+          ([company, dates, role, bullets], index) => `
+        ${index === 2 ? details : ''}
         <article><div><h3>${company}</h3><small>${dates}</small></div>
         <p>${role}</p>
-        ${bullets.length ? '<ul>' + bullets.map(item => '<li>' + item + '</li>').join('') + '</ul>' : ''}
-        </article>`).join('')}
+        ${bullets.length ? '<ul>' + bullets.map((item) => '<li>' + item + '</li>').join('') + '</ul>' : ''}
+        </article>`
+        )
+        .join('')}
     </section>
     <aside><section><h2>${skills}</h2><dl>
-      ${profile.skills.map((group,i) => `<div><dt>${copy.labels[i]}</dt><dd>${group}</dd></div>`).join('')}
+      ${profile.skills.map((group, i) => `<div><dt>${copy.labels[i]}</dt><dd>${group}</dd></div>`).join('')}
     </dl></section>
     <section><h2>${education}</h2><b>${profile.school}</b><p>${copy.degree}</p>
       <p>${copy.graduate}</p><p>${copy.subjects}</p>
     </section>
     <section><h2>${copy.languageHeading}</h2><p>${copy.languages}</p></section>
-    ${extended ? `<section><h2>${copy.training}</h2><ul>${copy.courses.map(course => `<li>${course}</li>`).join('')}</ul></section>` : ''}
+    ${extended ? `<section><h2>${copy.training}</h2><ul>${copy.courses.map((course) => `<li>${course}</li>`).join('')}</ul></section>` : ''}
     </aside>`
 }
 for (const button of designs) {
