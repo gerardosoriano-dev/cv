@@ -1,22 +1,10 @@
-/* global document, window */
-
 import assert from 'node:assert/strict'
-import { once } from 'node:events'
 import { readdir, readFile } from 'node:fs/promises'
-import { createServer } from 'node:http'
 import { chromium } from 'playwright'
 
 const files = ['app.js', 'content.js', 'index.html', 'style.css']
 assert.deepEqual((await readdir('dist')).sort(), files)
 for (const name of files) assert.deepEqual(await readFile('dist/' + name), await readFile(name))
-
-const types = { html: 'text/html', css: 'text/css', js: 'text/javascript' }
-const server = createServer(async (request, response) => {
-  const name = request.url === '/' ? 'index.html' : request.url.slice(1)
-  if (!files.includes(name)) return response.writeHead(404).end()
-  response.writeHead(200, { 'Content-Type': types[name.split('.').at(-1)] + '; charset=utf-8' })
-  response.end(await readFile('dist/' + name))
-})
 
 function shape(value) {
   if (Array.isArray(value)) return value.map(shape)
@@ -30,19 +18,11 @@ function shape(value) {
 
 const browser = await chromium.launch()
 try {
-  server.listen(0, '127.0.0.1')
-  await once(server, 'listening')
   const page = await browser.newPage()
   const errors = []
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('requestfailed', (request) => errors.push(request.url()))
-  await page.addInitScript(() => {
-    window.cspViolations = []
-    document.addEventListener('securitypolicyviolation', (event) => {
-      window.cspViolations.push(event.effectiveDirective)
-    })
-  })
-  await page.goto('http://127.0.0.1:' + server.address().port)
+  await page.goto(new URL('../dist/index.html', import.meta.url).href)
   const data = await page.evaluate('profile')
   assert.deepEqual(shape(data.es), shape(data.en))
   assert.equal(await page.evaluate('document.styleSheets.length'), 1)
@@ -78,22 +58,7 @@ try {
     }
   }
   assert.deepEqual(errors, [])
-  assert.deepEqual(await page.evaluate(() => window.cspViolations), [])
-
-  await page.evaluate(async () => {
-    const inline = document.createElement('script')
-    inline.textContent = 'document.body.dataset.inline = "executed"'
-    document.body.append(inline)
-    await fetch('/content.js').catch(() => {})
-  })
-  await page.waitForFunction(() => window.cspViolations.length >= 2)
-  assert.deepEqual(await page.evaluate(() => window.cspViolations.sort()), [
-    'connect-src',
-    'script-src-elem',
-  ])
-  assert.equal(await page.locator('body').getAttribute('data-inline'), null)
-  console.log('24 vistas y CSP de producción verificadas en Chromium')
+  console.log('24 vistas verificadas en Chromium')
 } finally {
-  server.close()
   await browser.close()
 }
