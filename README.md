@@ -63,3 +63,11 @@ Prettier formatea al guardar. ESLint revisa JavaScript y Stylelint revisa CSS. D
 | `npm run lint`         | Ejecuta ESLint y Stylelint.                              |
 | `npm run format:check` | Detecta diferencias de formato.                          |
 | `npm run format`       | Aplica Prettier a los archivos del proyecto.             |
+
+## Paquete de publicación
+
+Ejecuta `npm run build` en el contenedor. El comando elimina y vuelve a crear `dist/`, que se reserva para archivos generados. Solo copia `index.html`, `style.css`, `content.js` y `app.js`. No requiere instalar dependencias adicionales.
+
+Publica únicamente el contenido de `dist/` después de una compilación exitosa. Todo el contenido de `content.js` será accesible, incluso los textos que no aparezcan en la vista inicial. El filtro detecta algunos indicios de información interna. Revisa también los cambios en los cuatro archivos antes de publicarlos.
+
+Para añadir un recurso, actualiza la lista de `scripts/build.mjs` y la vista previa de `.devcontainer/server.mjs`. Mantén el historial de Git y los documentos de trabajo en el repositorio privado.
