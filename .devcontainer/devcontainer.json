@@ -1,0 +1,8 @@
+{
+  "name": "CV",
+  "image": "node:24-bookworm",
+  "remoteUser": "node",
+  "appPort": ["127.0.0.1:5500:5500"],
+  "postStartCommand": "nohup node --watch .devcontainer/server.mjs > /tmp/cv-server.log 2>&1 </dev/null &",
+  "shutdownAction": "stopContainer"
+}
