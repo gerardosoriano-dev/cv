@@ -38,7 +38,7 @@ const profile = {
         'Mar 2020 – Jun 2025',
         'Engineer → Intermediate Engineer (Jun 2021) → Senior Engineer (Jun 2022)',
         [
-          'Led the Merge HRIS integration for 158 teams. Replaced recurring CSV uploads with daily employee syncs using Sidekiq batch jobs and configurable filters in PostgreSQL.',
+          'Led the Merge HRIS integration, replacing recurring CSV uploads with daily employee synchronization using Sidekiq batch jobs and configurable filters in PostgreSQL.',
           'Fixed tax report failures for large teams and helped automate mileage reports and reimbursement calculations.',
           'Defined APIs with web, iOS and Android teams, reviewed code and mentored new engineers.',
         ],
@@ -126,7 +126,7 @@ const profile = {
         'Mar 2020 – Jun 2025',
         'Engineer → Intermediate Engineer (jun 2021) → Senior Engineer (jun 2022)',
         [
-          'Lideré la integración con Merge HRIS para 158 equipos. Reemplacé las cargas de CSV por una sincronización diaria de empleados con procesamiento por lotes en Sidekiq y filtros en PostgreSQL.',
+          'Lideré la integración con Merge HRIS y sustituí las cargas recurrentes de CSV por una sincronización diaria de empleados con procesamiento por lotes en Sidekiq y filtros configurables en PostgreSQL.',
           'Resolví fallos del reporte fiscal anual en equipos grandes y colaboré en la automatización de los reportes de kilometraje y el cálculo de reembolsos.',
           'Definí contratos de API con los equipos web, iOS y Android, revisé código y orienté a nuevos ingenieros.',
         ],
