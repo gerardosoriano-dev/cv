@@ -4,5 +4,25 @@
   "remoteUser": "node",
   "appPort": ["127.0.0.1:5500:5500"],
   "postStartCommand": "nohup node --watch .devcontainer/server.mjs > /tmp/cv-server.log 2>&1 </dev/null &",
-  "shutdownAction": "stopContainer"
+  "shutdownAction": "stopContainer",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "esbenp.prettier-vscode",
+        "streetsidesoftware.code-spell-checker",
+        "streetsidesoftware.code-spell-checker-spanish",
+        "deque-systems.vscode-axe-linter",
+        "DavidAnson.vscode-markdownlint",
+        "EditorConfig.EditorConfig"
+      ],
+      "settings": {
+        "editor.tabSize": 2,
+        "editor.insertSpaces": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.formatOnSave": false,
+        "cSpell.language": "en,es-ES",
+        "files.insertFinalNewline": true
+      }
+    }
+  }
 }
