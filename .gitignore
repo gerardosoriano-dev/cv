@@ -8,3 +8,6 @@
 
 # Archivos generados al exportar el CV
 /exports/
+
+# Dependencias de desarrollo
+node_modules/

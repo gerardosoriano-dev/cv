@@ -22,14 +22,14 @@ VS Code monta el clon local en `/workspaces/cv`. Los cambios se conservan en tu 
 
 ## Dónde hacer cambios
 
-| Archivo | Responsabilidad |
-| --- | --- |
-| `content.js` | Datos compartidos y textos en español e inglés. Mantén ambas versiones equivalentes. |
-| `index.html` | Estructura de la página y controles de la vista previa. |
-| `app.js` | Generación del CV, selección de idioma, extensión y diseño. |
-| `style.css` | Temas, adaptación a pantallas pequeñas y estilos de impresión. |
-| `.devcontainer/devcontainer.json` | Imagen, usuario, puerto y comando de arranque. |
-| `.devcontainer/server.mjs` | Servidor HTTP de desarrollo y lista de archivos permitidos. |
+| Archivo                           | Responsabilidad                                                                      |
+| --------------------------------- | ------------------------------------------------------------------------------------ |
+| `content.js`                      | Datos compartidos y textos en español e inglés. Mantén ambas versiones equivalentes. |
+| `index.html`                      | Estructura de la página y controles de la vista previa.                              |
+| `app.js`                          | Generación del CV, selección de idioma, extensión y diseño.                          |
+| `style.css`                       | Temas, adaptación a pantallas pequeñas y estilos de impresión.                       |
+| `.devcontainer/devcontainer.json` | Imagen, usuario, puerto y comando de arranque.                                       |
+| `.devcontainer/server.mjs`        | Servidor HTTP de desarrollo y lista de archivos permitidos.                          |
 
 Si agregas un recurso al sitio, registra su ruta y tipo MIME en el mapa `files` de `server.mjs`. El servidor vigila los archivos de ese mapa y avisa al navegador mediante Server-Sent Events en `/__reload`. El script de recarga se inserta solo en el HTML servido durante el desarrollo. Node reinicia el servidor cuando editas ese módulo. Si modificas `devcontainer.json`, ejecuta **Dev Containers: Rebuild Container** desde la paleta.
 
@@ -50,3 +50,16 @@ El servidor controla el acceso por HTTP de forma independiente de `.gitignore`. 
 
 - Si el contenedor no arranca, revisa **Dev Containers: Show Container Log** en VS Code. Comprueba que Docker Desktop esté activo y que el puerto 5500 esté libre antes de iniciar el contenedor.
 - Si el contenedor ya está activo, ejecuta `tail -n 50 /tmp/cv-server.log` en la terminal integrada para consultar errores del servidor.
+
+## Formato y calidad de código
+
+Al crear el contenedor, `npm ci` instala las versiones de desarrollo fijadas en `package-lock.json`. Ejecuta ese comando en la terminal del contenedor si cambian las dependencias. Para incorporar extensiones nuevas en un contenedor anterior, usa **Dev Containers: Rebuild Container**.
+
+Prettier formatea al guardar. ESLint revisa JavaScript y Stylelint revisa CSS. Desde la raíz del proyecto puedes ejecutar los siguientes comandos.
+
+| Comando                | Resultado                                                |
+| ---------------------- | -------------------------------------------------------- |
+| `npm run check`        | Comprueba el código y el formato sin modificar archivos. |
+| `npm run lint`         | Ejecuta ESLint y Stylelint.                              |
+| `npm run format:check` | Detecta diferencias de formato.                          |
+| `npm run format`       | Aplica Prettier a los archivos del proyecto.             |

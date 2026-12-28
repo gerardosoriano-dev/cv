@@ -13,16 +13,21 @@
         "streetsidesoftware.code-spell-checker-spanish",
         "deque-systems.vscode-axe-linter",
         "DavidAnson.vscode-markdownlint",
-        "EditorConfig.EditorConfig"
+        "EditorConfig.EditorConfig",
+        "dbaeumer.vscode-eslint",
+        "stylelint.vscode-stylelint"
       ],
       "settings": {
         "editor.tabSize": 2,
         "editor.insertSpaces": true,
         "editor.defaultFormatter": "esbenp.prettier-vscode",
-        "editor.formatOnSave": false,
+        "editor.formatOnSave": true,
         "cSpell.language": "en,es-ES",
-        "files.insertFinalNewline": true
+        "files.insertFinalNewline": true,
+        "prettier.requireConfig": true,
+        "stylelint.validate": ["css"]
       }
     }
-  }
+  },
+  "postCreateCommand": "npm ci"
 }
