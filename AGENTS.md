@@ -4,7 +4,7 @@
 
 Orientar el CV a puestos internacionales de Backend Software Engineer con especialidad en Ruby on Rails. Dirigirse al usuario como Soriano y conversar en español. Avanzar por etapas y revisar con él las decisiones de diseño y contenido.
 
-Trabajar en el clon local de macOS en `/Users/gerardosoriano/Proyectos/cv`. Mantener el proyecto bajo control de versiones en el repositorio privado `gerardosoriano-dev/cv`, con remoto SSH y rama principal `main`.
+Trabajar en el clon local de macOS en `/Users/gerardosoriano/Proyectos/cv`. Mantener el proyecto bajo control de versiones en el repositorio privado `gerardosoriano-dev/cv`, con remoto SSH y rama predeterminada `develop`. Crear ramas `feature/*` desde `develop` e integrarlas por pull request a `develop`. Reservar `main` para merges de publicación desde `develop`.
 
 ## Contenido
 
