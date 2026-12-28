@@ -71,3 +71,11 @@ Ejecuta `npm run build` en el contenedor. El comando elimina y vuelve a crear `d
 Publica únicamente el contenido de `dist/` después de una compilación exitosa. Todo el contenido de `content.js` será accesible, incluso los textos que no aparezcan en la vista inicial. El filtro detecta algunos indicios de información interna. Revisa también los cambios en los cuatro archivos antes de publicarlos.
 
 Para añadir un recurso, actualiza la lista de `scripts/build.mjs` y la vista previa de `.devcontainer/server.mjs`. Mantén el historial de Git y los documentos de trabajo en el repositorio privado.
+
+## Integración continua
+
+Crea cada rama `feature/<nombre>` desde `develop` actualizado. Abre un pull request a `develop` y espera a que pase CI antes de fusionarlo. Para una publicación, abre un pull request de `develop` a `main` y usa **Create a merge commit**. Evita los pushes directos a ambas ramas. El CI los detecta después del push y no puede bloquearlos si no hay protección de ramas.
+
+Para reproducir CI usa Node 24, `npm ci`, `npm run check`, `npx playwright install --only-shell chromium` y `npm test`. En Linux puede ser necesario instalar las bibliotecas del sistema con `npx playwright install-deps chromium` como administrador.
+
+Las pruebas reconstruyen el paquete, validan el HTML y comprueban la estructura bilingüe y las vistas en Chromium. El flujo de CI no publica el sitio.
