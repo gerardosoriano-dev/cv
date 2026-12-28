@@ -9,6 +9,7 @@ permissions:
   pull-requests: read
 jobs:
   validate:
+    name: ${{ github.event_name == 'pull_request' && 'validate' || 'validate-push' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

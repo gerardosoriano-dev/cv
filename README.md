@@ -6,7 +6,7 @@ CV bilingüe en HTML, CSS y JavaScript. La vista previa permite elegir entre esp
 
 Necesitas Docker Desktop en ejecución, VS Code y la extensión [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers). El contenedor incluye Node.js 24 sobre Debian Bookworm. No hay paquetes de npm que instalar.
 
-Si ya tienes el repositorio, abre su carpeta raíz en VS Code. Para crear un clon nuevo con acceso SSH al repositorio privado, ejecuta
+Si ya tienes el repositorio, abre su carpeta raíz en VS Code. Para crear un clon nuevo con acceso SSH al repositorio, ejecuta
 
 ```sh
 git clone git@github.com:gerardosoriano-dev/cv.git
@@ -70,7 +70,7 @@ Ejecuta `npm run build` en el contenedor. El comando elimina y vuelve a crear `d
 
 Publica únicamente el contenido de `dist/` después de una compilación exitosa. Todo el contenido de `content.js` será accesible, incluso los textos que no aparezcan en la vista inicial. El filtro detecta algunos indicios de información interna. Revisa también los cambios en los cuatro archivos antes de publicarlos.
 
-Para añadir un recurso, actualiza la lista de `scripts/build.mjs` y la vista previa de `.devcontainer/server.mjs`. Mantén el historial de Git y los documentos de trabajo en el repositorio privado.
+Para añadir un recurso, actualiza la lista de `scripts/build.mjs` y la vista previa de `.devcontainer/server.mjs`. Mantén los documentos internos fuera del historial de Git.
 
 ## Integración continua
 
