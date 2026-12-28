@@ -34,10 +34,10 @@ jobs:
               and .base.ref == env.GITHUB_REF_NAME and .head.repo.full_name == env.GITHUB_REPOSITORY
               and (if .base.ref == "main" then .head.ref == "develop"
                    else (.head.ref | test("^feature/.+")) end))'
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
