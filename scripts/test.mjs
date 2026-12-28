@@ -18,17 +18,35 @@ function shape(value) {
 
 const browser = await chromium.launch()
 try {
+  const descriptions = {
+    es: 'CV de Juan Gerardo Soriano Soto, ingeniero de software backend senior en Monterrey, México, especializado en Ruby on Rails, PostgreSQL e integraciones de API.',
+    en: 'CV of Juan Gerardo Soriano Soto, a senior backend software engineer based in Monterrey, Mexico, specializing in Ruby on Rails, PostgreSQL, and API integrations.',
+  }
+  const url = new URL('../dist/index.html', import.meta.url).href
+  const staticPage = await browser.newPage({ javaScriptEnabled: false })
+  await staticPage.goto(url)
+  assert.equal(await staticPage.locator('html').getAttribute('lang'), 'es')
+  assert.equal(await staticPage.locator('meta[name="description"]').count(), 1)
+  assert.equal(
+    await staticPage.locator('meta[name="description"]').getAttribute('content'),
+    descriptions.es
+  )
+  await staticPage.close()
+
   const page = await browser.newPage()
   const errors = []
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('requestfailed', (request) => errors.push(request.url()))
-  await page.goto(new URL('../dist/index.html', import.meta.url).href)
+  await page.goto(url)
+  const description = page.locator('meta[name="description"]')
   const data = await page.evaluate('profile')
   assert.deepEqual(shape(data.es), shape(data.en))
   assert.equal(await page.evaluate('document.styleSheets.length'), 1)
   for (const lang of ['es', 'en']) {
     if (lang === 'en') await page.click('#language')
     assert.equal(await page.locator('html').getAttribute('lang'), lang)
+    assert.equal(await description.count(), 1)
+    assert.equal(await description.getAttribute('content'), descriptions[lang])
     for (const theme of ['ruby', 'classic', 'ats']) {
       await page.click(`[data-design="${theme}"]`)
       assert.equal(await page.locator('body').getAttribute('data-theme'), theme)
@@ -57,6 +75,10 @@ try {
       }
     }
   }
+  await page.click('#language')
+  assert.equal(await page.locator('html').getAttribute('lang'), 'es')
+  assert.equal(await description.count(), 1)
+  assert.equal(await description.getAttribute('content'), descriptions.es)
   assert.deepEqual(errors, [])
   console.log('24 vistas verificadas en Chromium')
 } finally {
