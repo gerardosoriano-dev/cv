@@ -9,7 +9,7 @@ Necesitas Docker Desktop en ejecución, VS Code y la extensión [Dev Containers]
 Si ya tienes el repositorio, abre su carpeta raíz en VS Code. Para crear un clon nuevo con acceso SSH al repositorio privado, ejecuta
 
 ```sh
-git clone git@github.com:gerardosoriano97/cv.git
+git clone git@github.com:gerardosoriano-dev/cv.git
 code cv
 ```
 
