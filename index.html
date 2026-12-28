@@ -1,23 +1,28 @@
 <!doctype html>
 <html lang="es">
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Juan Gerardo Soriano Soto · CV</title>
-  <link rel="stylesheet" href="style.css" />
-  <script defer src="content.js"></script>
-  <script defer src="app.js"></script>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Juan Gerardo Soriano Soto · CV</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="content.js"></script>
+    <script defer src="app.js"></script>
+  </head>
   <body data-theme="ruby" data-length="compact">
     <nav>
       <div>
-        <button data-design="ruby" aria-pressed="true">Ruby Minimal</button
-        ><button data-design="classic" aria-pressed="false">Soriano Classic</button
-        ><button data-design="ats" aria-pressed="false">ATS</button>
+        <button type="button" data-design="ruby" aria-pressed="true">Ruby Minimal</button
+        ><button type="button" data-design="classic" aria-pressed="false">Soriano Classic</button
+        ><button type="button" data-design="ats" aria-pressed="false">ATS</button>
       </div>
       <div>
-        <button data-length="compact" aria-pressed="true">Compact</button
-        ><button data-length="extended" aria-pressed="false">Extended</button>
+        <button type="button" data-length="compact" aria-pressed="true">Compact</button
+        ><button type="button" data-length="extended" aria-pressed="false">Extended</button>
       </div>
-      <div><button id="language">EN</button><button id="print">Imprimir / PDF</button></div>
+      <div>
+        <button type="button" id="language">EN</button
+        ><button type="button" id="print">Imprimir / PDF</button>
+      </div>
     </nav>
 
     <main></main>
