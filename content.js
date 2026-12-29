@@ -5,6 +5,7 @@ const profile = {
   email: 'contact@gerardosoriano.dev',
   linkedin: 'linkedin.com/in/gerardosoriano97',
   github: 'github.com/gerardosoriano97',
+  portfolio: 'gerardosoriano.dev',
   school: 'Universidad Autónoma de Nuevo León (UANL)',
   skills: [
     'Ruby, Ruby on Rails, PostgreSQL, Sidekiq',
