@@ -25,6 +25,7 @@ function render(lang) {
         <a href="mailto:${profile.email}">${profile.email}</a>
         <a href="https://${profile.linkedin}/">${profile.linkedin}</a>
         <a href="https://${profile.github}">${profile.github}</a>
+        <a href="https://${profile.portfolio}">${profile.portfolio}</a>
       </address></header>
     <p class="summary">${copy.summary}</p>
     <section><h2>${experience}</h2>
