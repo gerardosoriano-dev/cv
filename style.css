@@ -381,7 +381,7 @@ dt {
 }
 
 @page {
-  margin: 13mm;
+  margin: 0.5in;
 }
 
 @media print {
@@ -590,5 +590,42 @@ address a {
   [data-length='compact'] address {
     font-size: 8.5pt;
     gap: 8px;
+  }
+}
+
+@media print {
+  :is([data-theme='ruby'], [data-theme='ats'])[data-length='compact'] address {
+    font-size: 9pt;
+    gap: 5pt;
+  }
+
+  :is([data-theme='ruby'], [data-theme='ats'])[data-length='compact'] h2 {
+    margin-top: 12pt;
+  }
+
+  :is([data-theme='ruby'], [data-theme='ats'])[data-length='compact'] li + li {
+    margin-top: 3pt;
+  }
+
+  [data-theme='ruby'][data-length='compact'] main {
+    font-size: 10pt;
+    line-height: 1.25;
+  }
+
+  [data-theme='ruby'][data-length='compact'] article + article {
+    margin-top: 7.5pt;
+  }
+
+  [data-theme='ats'][data-length='compact'] main {
+    font-size: 10.5pt;
+    line-height: 1.2;
+  }
+
+  [data-theme='ats'][data-length='compact'] h2 {
+    margin-bottom: 4pt;
+  }
+
+  [data-theme='ats'][data-length='compact'] article + article {
+    margin-top: 6pt;
   }
 }
